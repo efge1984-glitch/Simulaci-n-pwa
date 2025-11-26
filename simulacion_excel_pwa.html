@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<title>Simulación Interactiva PWA</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  body { font-family: Arial, sans-serif; margin: 20px; }
+  h1 { text-align: center; }
+  .section { margin-bottom: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+  .progress-bar { width: 100%; background-color: #eee; border-radius: 5px; overflow: hidden; }
+  .progress { height: 20px; background-color: #4caf50; width: 0%; text-align: center; color: white; }
+  input[type='number'] { width: 80px; }
+  .checks label { display: inline-block; margin-right: 10px; }
+</style>
+</head>
+<body>
+<h1>Simulación Interactiva</h1>
+
+<div class='section'>
+  <h2>Oro</h2>
+  <p>Total: -20866.17</p>
+  <label>Deuda: <input type='number' id='inputDeuda' value='21107'></label>
+  <label>Ahorro: <input type='number' id='inputAhorro' value='1700'></label>
+  <label>Inversión: <input type='number' id='inputInversion' value='0'></label>
+</div>
+
+<div class='section'>
+  <h2>Fuerza</h2>
+  <p>Nivel: <span id='nivelFuerza'>1</span></p>
+  <p>Cálculo: 1.23</p>
+  <label>Tºactual: <input type='number' id='inputFuerza'></label>
+  <button onclick='addValue("Fuerza")'>Añadir</button>
+</div>
+
+<div class='section'>
+  <h2>Agilidad</h2>
+  <p>Nivel: <span id='nivelAgilidad'>1</span></p>
+  <p>Cálculo: 1.115</p>
+  <label>Tºactual: <input type='number' id='inputAgilidad'></label>
+  <button onclick='addValue("Agilidad")'>Añadir</button>
+  <label>ºvias: <input type='number' id='inputVias' value='4'></label>
+</div>
+
+<div class='section'>
+  <h2>Resistencia</h2>
+  <p>Nivel: <span id='nivelResistencia'>1</span></p>
+  <p>Cálculo: 5000</p>
+  <p>M bici: 4990 <input type='number' id='partialMbici'></p>
+  <p>ds bici: 100 <input type='number' id='partialDsBici'></p>
+  <p>M andando: 7850 <input type='number' id='partialMandando'></p>
+  <p>ds andando: 215 <input type='number' id='partialDsAndando'></p>
+  <button onclick='addPartials()'>Añadir Parciales</button>
+</div>
+
+<div class='section'>
+  <h2>Inteligencia</h2>
+  <p>Nivel: <span id='nivelIntel'>1</span></p>
+  <p>Páginas: 100</p>
+  <label>p páginas: <input type='number' id='inputIntel'></label>
+  <button onclick='addValue("Intel")'>Añadir</button>
+</div>
+
+<div class='section'>
+  <h2>Percepción</h2>
+  <h3>Progreso</h3>
+  <div class='progress-bar'><div class='progress' id='progress'></div></div>
+  <h3>Casa</h3>
+  <div class='checks'>
+    <label><input type='checkbox' class='check'>cocina</label>
+    <label><input type='checkbox' class='check'>salón</label>
+    <label><input type='checkbox' class='check'>cuarto</label>
+    <label><input type='checkbox' class='check'>pasillo</label>
+    <label><input type='checkbox' class='check'>terraza</label>
+    <label><input type='checkbox' class='check'>trastero/tendedor</label>
+  </div>
+  <h3>Personal</h3>
+  <div class='checks'>
+    <label><input type='checkbox' class='check'>manos</label>
+    <label><input type='checkbox' class='check'>barba</label>
+    <label><input type='checkbox' class='check'>cuerpo</label>
+    <label><input type='checkbox' class='check'>pelo</label>
+    <label><input type='checkbox' class='check'>ropa</label>
+    <label><input type='checkbox' class='check'>calzado</label>
+    <label><input type='checkbox' class='check'>dientes</label>
+  </div>
+</div>
+
+<div class='section'>
+  <h2>Carisma</h2>
+  <p>Nivel: <span id='nivelCarisma'>1</span></p>
+  <p>Cálculo: 1.1</p>
+  <label>T quedadas: <input type='number' id='inputCarisma'></label>
+  <button onclick='addValue("Carisma")'>Añadir</button>
+</div>
+
+<div class='section'>
+  <h2>Gestión de Datos</h2>
+  <button onclick='exportData()'>Exportar Datos</button>
+  <input type='file' id='importFile'>
+  <button onclick='importData()'>Importar Datos</button>
+</div>
+
+<script>
+let fuerzaNivel=1, agilidadNivel=1, resistenciaNivel=1, intelNivel=1, carismaNivel=1;
+let accFuerza=0, accAgilidad=0, accIntel=0, accCarisma=0;
+let parciales={Mbici:0,DsBici:0,Mandando:0,DsAndando:0};
+function addValue(tipo){let val=parseFloat(document.getElementById('input'+tipo).value)||0;if(tipo==='Fuerza'){accFuerza+=val;if(accFuerza>=((fuerzaNivel/5)*Math.pow(1.15,fuerzaNivel))+fuerzaNivel){fuerzaNivel++;accFuerza=0;document.getElementById('nivelFuerza').innerText=fuerzaNivel;}}if(tipo==='Agilidad'){accAgilidad+=val;if(accAgilidad>=((agilidadNivel/10)*Math.pow(1.15,agilidadNivel))+agilidadNivel){agilidadNivel++;accAgilidad=0;document.getElementById('nivelAgilidad').innerText=agilidadNivel;}}if(tipo==='Intel'){accIntel+=val;if(accIntel>=intelNivel*100){intelNivel++;accIntel=0;document.getElementById('nivelIntel').innerText=intelNivel;}}if(tipo==='Carisma'){accCarisma+=val;if(accCarisma>=carismaNivel*1.1){carismaNivel++;accCarisma=0;document.getElementById('nivelCarisma').innerText=carismaNivel;}}}
+function addPartials(){parciales.Mbici+=parseFloat(document.getElementById('partialMbici').value)||0;parciales.DsBici+=parseFloat(document.getElementById('partialDsBici').value)||0;parciales.Mandando+=parseFloat(document.getElementById('partialMandando').value)||0;parciales.DsAndando+=parseFloat(document.getElementById('partialDsAndando').value)||0;let totalPercent=parciales.Mbici+parciales.DsBici+parciales.Mandando+parciales.DsAndando;if(totalPercent>=100){resistenciaNivel++;parciales={Mbici:0,DsBici:0,Mandando:0,DsAndando:0};document.getElementById('nivelResistencia').innerText=resistenciaNivel;}}
+const checks=document.querySelectorAll('.check');checks.forEach(chk=>chk.addEventListener('change',updateProgress));function updateProgress(){let active=document.querySelectorAll('.check:checked').length;let percent=(active/checks.length)*100;document.getElementById('progress').style.width=percent+'%';document.getElementById('progress').innerText=Math.round(percent)+'%';}
+function exportData(){let data={fuerzaNivel,agilidadNivel,resistenciaNivel,intelNivel,carismaNivel,accFuerza,accAgilidad,accIntel,accCarisma,parciales};let blob=new Blob([JSON.stringify(data)],{type:'application/json'});let url=URL.createObjectURL(blob);let a=document.createElement('a');a.href=url;a.download='datos.json';a.click();}
+function importData(){let file=document.getElementById('importFile').files[0];if(file){let reader=new FileReader();reader.onload=function(e){let data=JSON.parse(e.target.result);fuerzaNivel=data.fuerzaNivel;agilidadNivel=data.agilidadNivel;resistenciaNivel=data.resistenciaNivel;intelNivel=data.intelNivel;carismaNivel=data.carismaNivel;document.getElementById('nivelFuerza').innerText=fuerzaNivel;document.getElementById('nivelAgilidad').innerText=agilidadNivel;document.getElementById('nivelResistencia').innerText=resistenciaNivel;document.getElementById('nivelIntel').innerText=intelNivel;document.getElementById('nivelCarisma').innerText=carismaNivel;};reader.readAsText(file);}}
+setInterval(()=>{let now=Date.now();checks.forEach(chk=>{if(chk.checked&&chk.dataset.timestamp&&now-chk.dataset.timestamp>7*24*60*60*1000){chk.checked=false;updateProgress();}});},60000);
+if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js');}
+</script>
+</body>
+</html>
